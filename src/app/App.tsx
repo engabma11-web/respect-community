@@ -5,7 +5,6 @@ import { useLanguage } from '../i18n/LanguageContext'
 import AppLayout from '../components/layout/AppLayout'
 
 import OverviewPage from '../features/overview/OverviewPage'
-import CommunityPage from '../features/community/CommunityPage'
 import NewsPage from '../features/news/NewsPage'
 import UpdatesPage from '../features/updates/UpdatesPage'
 import EventsPage from '../features/events/EventsPage'
@@ -46,7 +45,7 @@ export default function App() {
         />
 
         <Route path="/overview" element={<OverviewPage />} />
-        <Route path="/community" element={<CommunityPage />} />
+        <Route path="/community" element={<Navigate to="/overview" replace />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/updates" element={<UpdatesPage />} />
         <Route path="/events" element={<EventsPage />} />
