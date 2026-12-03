@@ -42,8 +42,6 @@ type Page =
   | "events"
   | "news"
   | "updates"
-  | "community"
-  | "leaderboard"
   | "notifications"
   | "profile";
 
@@ -78,8 +76,6 @@ const translations = {
     events: "الفعاليات",
     news: "الأخبار",
     updates: "التحديثات",
-    community: "المجتمع",
-    leaderboard: "لوحة المتصدرين",
     notifications: "الإشعارات",
     profile: "الملف الشخصي",
     dashboard: "لوحة RESPECT",
@@ -133,7 +129,6 @@ const translations = {
     discover: "استكشف",
     notificationsText: "ستظهر إشعارات البثوث والفايتات والفعاليات التي تتابعها هنا.",
     profileText: "ستتمكن من إدارة حسابك ومتابعاتك وتفضيلاتك من هنا.",
-    communityText: "مساحة تجمع لاعبي ومتابعي مجتمع RESPECT.",
     adminNotice: "البيانات الرسمية ستُضاف بعد توفر مصدر معتمد أو تعاون مع الإدارة.",
     socialLinks: "القنوات والحسابات",
     streamerCount: "صانع محتوى",
@@ -202,8 +197,6 @@ const translations = {
     events: "Events",
     news: "News",
     updates: "Updates",
-    community: "Community",
-    leaderboard: "Leaderboard",
     notifications: "Notifications",
     profile: "Profile",
     dashboard: "RESPECT Dashboard",
@@ -257,7 +250,6 @@ const translations = {
     discover: "Discover",
     notificationsText: "Notifications about streams, wars and events you follow will appear here.",
     profileText: "Manage your account, follows and preferences here.",
-    communityText: "A space for players and followers of the RESPECT community.",
     adminNotice: "Official data will be added when an approved source or management partnership becomes available.",
     socialLinks: "Channels & Accounts",
     streamerCount: "creators",
@@ -336,13 +328,6 @@ const navGroups = [
       { id: "events" as Page, icon: CalendarDays },
       { id: "news" as Page, icon: Newspaper },
       { id: "updates" as Page, icon: Sparkles },
-    ],
-  },
-  {
-    title: "community",
-    items: [
-      { id: "community" as Page, icon: MessageCircle },
-      { id: "leaderboard" as Page, icon: Trophy },
     ],
   },
 ];
@@ -1448,167 +1433,82 @@ function App() {
       <section className="welcome-banner">
         <div className="welcome-content">
           <div className="eyebrow">
-            <Sparkles size={15} /> THE RESPECT COMMUNITY
+            <Sparkles size={15} /> RESPECT COMMUNITY HUB
           </div>
-
           <h1>{t("welcome")}</h1>
-          <p>{t("welcomeText")}</p>
-
-          <button
-            className="primary-button"
-            onClick={() => changePage("streamers")}
-          >
-            {t("explore")} <ChevronRight size={17} />
+          <p>{isArabic
+            ? "تابع صناع المحتوى والعصابات والبثوث المباشرة في مكان واحد."
+            : "Your hub for creators, gangs and live broadcasts, all in one place."}</p>
+          <button className="primary-button" onClick={() => changePage("streamers")}>
+            {isArabic ? "استكشف صناع المحتوى" : "Explore creators"} <ChevronRight size={17} />
           </button>
         </div>
-
         <div className="welcome-art">
           <div className="art-ring ring-one" />
           <div className="art-ring ring-two" />
-
-          <img
-            className="art-logo-image"
-            src="/images/respect-logo.png"
-            alt="RESPECT"
-          />
-
+          <img className="art-logo-image" src="/images/respect-logo.png" alt="RESPECT" />
           <div className="art-spark spark-one">✦</div>
           <div className="art-spark spark-two">✧</div>
         </div>
       </section>
 
       <div className="stats-grid">
-        <button className="stat-card" onClick={() => changePage("live")}>
-          <div className="stat-icon purple">
-            <Radio size={20} />
-          </div>
-
-          <div>
-            <span>{t("liveNow")}</span>
-            <strong>--</strong>
-            <small>{t("notConnected")}</small>
-          </div>
-        </button>
-
-        <button className="stat-card" onClick={() => changePage("wars")}>
-          <div className="stat-icon orange">
-            <Swords size={20} />
-          </div>
-
-          <div>
-            <span>{t("upcomingWars")}</span>
-            <strong>--</strong>
-            <small>{t("officialOnly")}</small>
-          </div>
-        </button>
-
-        <button className="stat-card" onClick={() => changePage("events")}>
-          <div className="stat-icon blue">
-            <CalendarDays size={20} />
-          </div>
-
-          <div>
-            <span>{t("nextEvents")}</span>
-            <strong>--</strong>
-            <small>{t("comingSoon")}</small>
-          </div>
-        </button>
-
         <button className="stat-card" onClick={() => changePage("streamers")}>
-          <div className="stat-icon pink">
-            <Users size={20} />
-          </div>
-
-          <div>
-            <span>{t("streamers")}</span>
-            <strong>{streamers.length}</strong>
-            <small>{t("streamerCount")}</small>
-          </div>
+          <div className="stat-icon pink"><Users size={20} /></div>
+          <div><span>{t("streamers")}</span><strong>{streamers.length}</strong>
+            <small>{isArabic ? "في دليل صناع المحتوى" : "In the creator directory"}</small></div>
+        </button>
+        <button className="stat-card" onClick={() => changePage("gangs")}>
+          <div className="stat-icon orange"><Shield size={20} /></div>
+          <div><span>{t("gangs")}</span><strong>{gangs.length}</strong>
+            <small>{isArabic ? "ضمن دليل العصابات" : "In the gang directory"}</small></div>
+        </button>
+        <button className="stat-card" onClick={() => changePage("live")}>
+          <div className="stat-icon purple"><Radio size={20} /></div>
+          <div><span>{t("liveNow")}</span><strong>Kick</strong>
+            <small>{isArabic ? "مصدر البث المباشر" : "Live stream source"}</small></div>
+        </button>
+        <button className="stat-card" onClick={() => changePage("streamers")}>
+          <div className="stat-icon blue"><Heart size={20} /></div>
+          <div><span>{isArabic ? "المتابعات" : "Following"}</span><strong>{followedStreamers.length}</strong>
+            <small>{isArabic ? "صناع محتوى تتابعهم" : "Creators you follow"}</small></div>
         </button>
       </div>
 
       <div className="section-heading">
         <div>
-          <h2>{t("featured")}</h2>
-          <p>{t("featuredText")}</p>
+          <h2>{isArabic ? "استكشف المنصة" : "Explore the platform"}</h2>
+          <p>{isArabic ? "انتقل مباشرة إلى الأقسام المتاحة." : "Jump straight into the available sections."}</p>
         </div>
-
-        <button
-          className="text-button"
-          onClick={() => changePage("streamers")}
-        >
-          {t("seeAll")} <ChevronRight size={16} />
-        </button>
       </div>
 
       <div className="featured-grid">
-        <button
-          className="feature-card feature-streamers"
-          onClick={() => changePage("streamers")}
-        >
-          <div className="feature-icon">
-            <Video size={23} />
-          </div>
-
-          <div>
-            <h3>{t("streamersTitle")}</h3>
-            <p>{t("streamersText")}</p>
-          </div>
-
+        <button className="feature-card feature-streamers" onClick={() => changePage("streamers")}>
+          <div className="feature-icon"><Video size={23} /></div>
+          <div><h3>{t("streamersTitle")}</h3><p>{isArabic ? "تصفح الحسابات وروابط صناع المحتوى." : "Browse creator profiles and their social links."}</p></div>
           <ChevronRight className="feature-arrow" size={20} />
         </button>
-
-        <button
-          className="feature-card feature-wars"
-          onClick={() => changePage("wars")}
-        >
-          <div className="feature-icon">
-            <Swords size={23} />
-          </div>
-
-          <div>
-            <h3>{t("officialWars")}</h3>
-            <p>{t("noOfficialText")}</p>
-          </div>
-
+        <button className="feature-card feature-wars" onClick={() => changePage("gangs")}>
+          <div className="feature-icon"><Shield size={23} /></div>
+          <div><h3>{t("gangDirectory")}</h3><p>{isArabic ? "تعرّف على العصابات المدرجة في الدليل." : "Browse the gangs listed in the directory."}</p></div>
           <ChevronRight className="feature-arrow" size={20} />
         </button>
-
-        <button
-          className="feature-card feature-events"
-          onClick={() => changePage("events")}
-        >
-          <div className="feature-icon">
-            <CalendarDays size={23} />
-          </div>
-
-          <div>
-            <h3>{t("calendar")}</h3>
-            <p>{t("noOfficialText")}</p>
-          </div>
-
+        <button className="feature-card feature-events" onClick={() => changePage("live")}>
+          <div className="feature-icon"><Radio size={23} /></div>
+          <div><h3>{t("liveTitle")}</h3><p>{isArabic ? "شاهد البثوث المتاحة من خلال Kick." : "Find available broadcasts through Kick."}</p></div>
           <ChevronRight className="feature-arrow" size={20} />
         </button>
       </div>
 
-      <div className="section-heading news-heading">
+      <section className="demo-notice" style={{ marginTop: "28px" }}>
+        <div className="notice-icon"><Shield size={19} /></div>
         <div>
-          <h2>{t("latestNews")}</h2>
-          <p>{t("adminNotice")}</p>
+          <strong>{isArabic ? "المعلومات الرسمية" : "Official information"}</strong>
+          <p>{isArabic
+            ? "الأخبار والفعاليات والفايتات ستُعرض عند توفر إعلانات موثوقة. لن نضيف نتائج أو مواعيد غير مؤكدة."
+            : "News, events and wars will appear when verified announcements are available. No unconfirmed dates or results are invented."}</p>
         </div>
-
-        <button
-          className="text-button"
-          onClick={() => changePage("news")}
-        >
-          {t("seeAll")} <ChevronRight size={16} />
-        </button>
-      </div>
-
-      <div className="empty-inline">
-        <Newspaper size={21} />
-        <span>{t("noOfficial")}</span>
-      </div>
+      </section>
     </div>
   );
 
@@ -1686,29 +1586,6 @@ function App() {
             <Users size={30} />
             <h2>{t("comingSoon")}</h2>
             <p>{t("profileText")}</p>
-          </div>
-        </div>
-      );
-    }
-
-    if (activePage === "community") {
-      return (
-        <div className="page-content">
-          <div className="page-heading">
-            <div>
-              <h1>{t("community")}</h1>
-              <p>{t("communityText")}</p>
-            </div>
-
-            <div className="heading-icon">
-              <MessageCircle size={25} />
-            </div>
-          </div>
-
-          <div className="official-empty">
-            <MessageCircle size={30} />
-            <h2>{t("comingSoon")}</h2>
-            <p>{t("communityText")}</p>
           </div>
         </div>
       );
