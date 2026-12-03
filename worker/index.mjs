@@ -55,7 +55,16 @@ async function getKickAccessToken(env) {
   }
 
   // Check whether a valid token is already cached.
-  const cachedToken = await env.KICK_CACHE.get(TOKEN_KEY, "json");
+  if (!env.KICK_CACHE) {
+    throw new Error("KV binding KICK_CACHE is missing.");
+  }
+
+  let cachedToken;
+  try {
+    cachedToken = await env.KICK_CACHE.get(TOKEN_KEY, "json");
+  } catch {
+    throw new Error("Unable to read the Kick token cache (KV).");
+  }
 
   if (
     cachedToken?.access_token &&
@@ -83,10 +92,15 @@ async function getKickAccessToken(env) {
 
   if (!response.ok) {
     console.error("Kick token request failed:", response.status);
-    throw new Error("Unable to authenticate with Kick.");
+    throw new Error(`Kick OAuth token endpoint returned HTTP ${response.status}.`);
   }
 
-  const tokenData = await response.json();
+  let tokenData;
+  try {
+    tokenData = await response.json();
+  } catch {
+    throw new Error("Kick OAuth returned an unreadable response.");
+  }
 
   if (!tokenData.access_token || !tokenData.expires_in) {
     throw new Error("Kick returned an invalid access token.");
@@ -95,19 +109,23 @@ async function getKickAccessToken(env) {
   const expiresAt = Date.now() + tokenData.expires_in * 1000;
 
   // Store the token in Cloudflare KV.
-  await env.KICK_CACHE.put(
-    TOKEN_KEY,
-    JSON.stringify({
-      access_token: tokenData.access_token,
-      expires_at: expiresAt,
-    }),
-    {
-      expirationTtl: Math.max(
-        60,
-        Math.floor(tokenData.expires_in) - 120
-      ),
-    }
-  );
+  try {
+    await env.KICK_CACHE.put(
+      TOKEN_KEY,
+      JSON.stringify({
+        access_token: tokenData.access_token,
+        expires_at: expiresAt,
+      }),
+      {
+        expirationTtl: Math.max(
+          60,
+          Math.floor(tokenData.expires_in) - 120
+        ),
+      }
+    );
+  } catch {
+    throw new Error("Unable to save the Kick token in Cloudflare KV.");
+  }
 
   return tokenData.access_token;
 }
@@ -132,7 +150,7 @@ async function getLiveStreams(env) {
 
   if (!response.ok) {
     console.error("Kick channels request failed:", response.status);
-    throw new Error("Unable to retrieve channels from Kick.");
+    throw new Error(`Kick channels endpoint returned HTTP ${response.status}.`);
   }
 
   const result = await response.json();
@@ -192,7 +210,7 @@ export default {
         return jsonResponse(
           {
             success: false,
-            error: "Unable to retrieve live streams from Kick.",
+            error: error instanceof Error ? error.message : "Unknown Kick API error.",
           },
           502
         );
