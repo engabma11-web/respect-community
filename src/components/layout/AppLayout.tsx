@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
-  Users,
   Newspaper,
   Bell,
   CalendarDays,
@@ -24,7 +23,6 @@ const navigation = [
     title: 'main',
     items: [
       { label: 'overview', path: '/overview', icon: LayoutDashboard },
-      { label: 'community', path: '/community', icon: Users },
     ],
   },
   {
