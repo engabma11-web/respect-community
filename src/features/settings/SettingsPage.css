@@ -1,0 +1,111 @@
+﻿.settings-page {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.settings-header {
+  margin-bottom: 32px;
+}
+
+.settings-eyebrow {
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.settings-header h1 {
+  margin: 10px 0 8px;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.settings-header p,
+.settings-section-heading p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.settings-section {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+.settings-section-heading {
+  margin-bottom: 22px;
+}
+
+.settings-section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.language-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.language-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 90px;
+  padding: 17px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: start;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.language-option:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  background: var(--color-surface-hover);
+}
+
+.language-option.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.language-option-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.language-option-detail {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.language-check {
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-end: 15px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .settings-section {
+    padding: 18px;
+  }
+
+  .language-options {
+    grid-template-columns: 1fr;
+  }
+}

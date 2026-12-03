@@ -1,0 +1,21 @@
+
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "respectcommunity",
+  "main": "./worker/index.mjs",
+  "compatibility_date": "2026-11-07",
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ],
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KICK_CACHE",
+      "id": "fbe20a4f65714248bc408e3fdc3820e3"
+    }
+  ]
+}
