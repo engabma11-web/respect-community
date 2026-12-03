@@ -22,7 +22,7 @@ type LiveResponse = {
 }
 
 export default function OverviewPage() {
-  const { language, t } = useLanguage()
+  const { language } = useLanguage()
   const isArabic = language === 'ar'
   const [liveCount, setLiveCount] = useState<number | null>(null)
 
