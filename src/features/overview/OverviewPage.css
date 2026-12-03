@@ -414,3 +414,17 @@
     left: -35px;
   }
 }
+
+
+/* Dashboard statistic cards are navigational links */
+a.overview-stat-card {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.overview-stat-card .stat-note {
+  margin-top: -7px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
